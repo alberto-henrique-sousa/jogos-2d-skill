@@ -82,6 +82,20 @@ Abra o Claude Code na pasta que contém os dois repositórios (ou em qualquer um
 Também é acionada por pedidos em linguagem natural, como "crie um jogo novo de pescaria para
 o portal" ou "publique a nova versão do Boxe Amador".
 
+## Exemplo:
+
+/jogo-2d novo
+Nome: Pescaria do Tio
+Gênero: casual
+Ideia: o jogador lança a linha de um barquinho e pesca peixes de tamanhos diferentes;
+peixe grande puxa mais e exige segurar o botão no ritmo certo.
+Objetivo: bater a meta de peso de cada lago antes do tempo acabar; 8 lagos.
+Controles: mouse/toque arrastando para mirar e soltando para lançar; Espaço no teclado.
+Dificuldade: fácil, normal e difícil.
+Artes: usar as imagens em C:\Users\alber\Desktop\pescaria (barco, peixes, cenário).
+Inspiração: mecânica de jogos clássicos de pescaria, mas com arte e nomes próprios.
+Tom: o tio faz piadas ruins de pescador nos balões; pode ter palavrão leve, com opção de desligar.
+
 ## Scripts (usáveis sem a skill)
 
 Em `skills/jogo-2d/scripts/`, Node puro, sem dependências:
