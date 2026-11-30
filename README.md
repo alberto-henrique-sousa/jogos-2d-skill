@@ -42,8 +42,25 @@ cd jogos-2d-skill
 .\install.ps1 -Uninstall
 ```
 
+Se o PowerShell bloquear o script (`UnauthorizedAccess`), rode
+`powershell -ExecutionPolicy Bypass -File .\install.ps1` (vale só para esse comando).
+
 A skill aparece como `/jogo-2d`. Use só uma das opções para não ter a skill duplicada.
 Abra uma nova sessão do Claude Code depois de instalar.
+
+### Plugin ou clone: diferenças
+
+| | Plugin (opção A) | Clone + `install.ps1` (opção B) |
+| --- | --- | --- |
+| Comando | `/jogos-2d:jogo-2d` | `/jogo-2d` |
+| Origem | cópia baixada do GitHub pelo Claude Code | junção para a pasta do clone |
+| Atualizar | `/plugin` → atualizar (puxa do GitHub) | `git pull`; edições locais valem na próxima sessão, sem commit |
+| Desativar | pelo menu `/plugin`, sem desinstalar | `.\install.ps1 -Uninstall` |
+| Remover | `/plugin uninstall jogos-2d@jogos-2d-skill` | `.\install.ps1 -Uninstall` (o clone não é apagado) |
+| Depende do clone | não | sim: apagar ou mover a pasta quebra a skill |
+| Indicado para | quem só usa a skill (outra máquina, equipe) | quem mantém e edita a skill |
+
+Nos exemplos abaixo, quem instalou como plugin troca `/jogo-2d` por `/jogos-2d:jogo-2d`.
 
 ## Uso
 
