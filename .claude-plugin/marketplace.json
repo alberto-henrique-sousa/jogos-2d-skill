@@ -1,0 +1,11 @@
+{
+  "name": "jogos-2d-skill",
+  "owner": { "name": "alberto-henrique-sousa" },
+  "plugins": [
+    {
+      "name": "jogos-2d",
+      "source": "./",
+      "description": "Skill jogo-2d: da ideia do jogo à produção em jogosdaquintaserie.com.br."
+    }
+  ]
+}

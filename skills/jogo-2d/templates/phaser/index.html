@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#14122b" />
+    <title>__TITLE__</title>
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <link rel="stylesheet" href="./src/styles.css" />
+    <meta name="description" content="__DESCRIPTION__" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hud" aria-label="Placar" data-i18n-attr="aria-label:hud.label">
+        <div class="cell">
+          <span class="label" data-i18n="hud.level">FASE</span>
+          <b id="level">1</b>
+        </div>
+        <div class="cell">
+          <span class="label" data-i18n="hud.score">PONTOS</span>
+          <b id="score">0</b>
+        </div>
+        <div class="cell">
+          <span class="label" data-i18n="hud.best">RECORDE</span>
+          <b id="best">0</b>
+        </div>
+      </header>
+
+      <section class="stage" aria-label="Área do jogo" data-i18n-attr="aria-label:stage.label">
+        <div id="game"><p id="loading" data-i18n="boot.loading">Carregando…</p></div>
+        <button id="pause" data-action="pause" hidden aria-label="Pausar" data-i18n-attr="aria-label:pause.label">Ⅱ</button>
+      </section>
+
+      <footer>
+        <p id="message" role="status" aria-live="polite"></p>
+        <div class="toggles">
+          <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-attr="aria-label:lang.label">
+            <button class="toggle" data-lang="pt" aria-pressed="true" lang="pt-BR" title="Português">PT</button
+            ><button class="toggle" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button
+            ><button class="toggle" data-lang="es" aria-pressed="false" lang="es" title="Español">ES</button>
+          </div>
+          <button class="toggle" data-action="sound" aria-pressed="true">Som: ligado</button>
+          <button class="toggle" data-action="music" aria-pressed="true">Música: ligada</button>
+        </div>
+      </footer>
+      <p class="rotate-hint" data-i18n="rotate">Para jogar melhor, deite o celular.</p>
+      <noscript data-i18n="noscript">Ative o JavaScript para jogar.</noscript>
+    </main>
+
+    <div id="menu" class="overlay" hidden>
+      <section class="menu-card" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+        <p class="eyebrow"></p>
+        <h1 id="menu-title"></h1>
+        <p class="description"></p>
+        <div class="help" hidden></div>
+        <div class="actions"></div>
+        <p class="developer-credit"><span data-i18n="credit">Desenvolvido por:</span> <b>__DEVELOPER__</b></p>
+      </section>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

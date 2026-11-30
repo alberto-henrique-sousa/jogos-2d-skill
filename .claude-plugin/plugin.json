@@ -1,0 +1,8 @@
+{
+  "name": "jogos-2d",
+  "version": "1.0.0",
+  "description": "Cria, testa e publica minijogos 2D do Jogos da Quinta Série: collection, portal e deploy em produção.",
+  "author": { "name": "alberto-henrique-sousa" },
+  "repository": "https://github.com/alberto-henrique-sousa/jogos-2d-skill",
+  "keywords": ["jogos", "phaser", "deploy", "skill"]
+}

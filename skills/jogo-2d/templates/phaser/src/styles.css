@@ -1,0 +1,162 @@
+/* Layout: HUD em cima, palco do jogo no meio, rodapé com mensagem e botões.
+   Sem estilos inline no HTML (CSP do portal): tudo aqui ou via CSSOM. */
+:root {
+  color-scheme: dark;
+  --bg: #14122b;
+  --panel: #221e48;
+  --ink: #f6f4ff;
+  --muted: #b9b3e6;
+  --accent: #ffd84a;
+  --accent-ink: #2a2200;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  overflow: hidden;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.app {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+.hud {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  padding: 6px 8px;
+  background: var(--panel);
+}
+.hud .cell { display: flex; flex-direction: column; align-items: center; min-width: 84px; }
+.hud .label { font-size: 11px; letter-spacing: 0.08em; color: var(--muted); }
+.hud b { font-size: 20px; font-variant-numeric: tabular-nums; }
+
+.stage { position: relative; min-height: 0; }
+#game { position: absolute; inset: 0; display: grid; place-items: center; }
+#game canvas { display: block; }
+#loading { color: var(--muted); }
+
+#pause {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: rgb(0 0 0 / 0.45);
+  color: var(--ink);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* O rodapé (idioma, Som, Música) fica acima dos menus: acessível no menu e na pausa. */
+footer {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 6px 10px;
+  background: var(--panel);
+}
+#message { margin: 0; font-size: 14px; min-width: 0; flex: 1 1 200px; }
+.toggles { display: flex; flex-wrap: wrap; gap: 6px; }
+.lang-switch { display: inline-flex; }
+.toggle {
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--muted);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.lang-switch .toggle { border-radius: 0; }
+.lang-switch .toggle:first-child { border-radius: 6px 0 0 6px; }
+.lang-switch .toggle:last-child { border-radius: 0 6px 6px 0; }
+.toggle[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.lang-switch .toggle[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgb(10 8 30 / 0.72);
+  z-index: 10;
+}
+.overlay[hidden] { display: none; }
+.menu-card {
+  width: min(460px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 20px;
+  border-radius: 14px;
+  background: var(--panel);
+  border: 2px solid var(--muted);
+  text-align: center;
+}
+.eyebrow { margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+#menu-title { margin: 6px 0 8px; font-size: clamp(24px, 6vw, 34px); }
+.description { margin: 0 0 12px; color: var(--muted); }
+.help ul { margin: 0 0 12px; padding-left: 20px; text-align: left; }
+.help li { margin: 4px 0; }
+.actions { display: grid; gap: 8px; }
+.actions button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.actions button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.developer-credit { margin: 14px 0 0; font-size: 12px; color: var(--muted); }
+
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.rotate-hint { display: none; }
+@media (orientation: portrait) and (max-width: 600px) {
+  .rotate-hint {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+    padding: 4px;
+    font-size: 12px;
+    text-align: center;
+    background: rgb(0 0 0 / 0.6);
+    pointer-events: none;
+  }
+}
+@media (max-height: 420px) {
+  .hud { padding: 2px 6px; }
+  .hud b { font-size: 16px; }
+  footer { padding: 3px 8px; }
+  .toggle { min-height: 28px; padding: 2px 8px; }
+}
+/* Dentro do iframe do portal o rodapé fica mais compacto. */
+html[data-embedded="true"] #message { font-size: 13px; }

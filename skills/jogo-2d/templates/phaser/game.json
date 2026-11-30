@@ -1,0 +1,11 @@
+{
+  "id": "__SLUG__",
+  "title": "__TITLE__",
+  "description": "__DESCRIPTION__",
+  "genre": "__GENRE__",
+  "engine": "js",
+  "version": "0.1.0",
+  "status": "draft",
+  "imageAlt": "__TITLE__.",
+  "developer": "__DEVELOPER__"
+}

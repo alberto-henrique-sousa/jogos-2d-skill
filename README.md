@@ -1,0 +1,91 @@
+# jogos-2d-skill
+
+Skill do [Claude Code](https://claude.com/claude-code) que automatiza o ciclo completo de um
+minijogo 2D do **Jogos da Quinta Série** (https://jogosdaquintaserie.com.br):
+
+1. cria (ou atualiza) o jogo na `jogos-da-quinta-serie-collection`, a partir de um template
+   Phaser 3.90 + Vite 8.4 já compatível com o contrato da coleção e a CSP do portal;
+2. testa: sintaxe, regras, idiomas PT | EN | ES, contrato da entrega, build servido com a
+   CSP real no Chrome (desktop e toque) e revisão das capturas;
+3. abre a PR na collection e **pede a sua aprovação**;
+4. mescla, importa no portal `jogos-da-quinta-serie`, grava as traduções do card, remove
+   bundles órfãos, acrescenta o teste do jogo, atualiza o README, testa com o Nginx real e
+   abre/mescla a PR do portal;
+5. faz o deploy no Lightsail e confere o jogo em produção.
+
+## Requisitos
+
+- Windows com PowerShell, Git, Node.js 22.12+ (testado com Node 24), Google Chrome,
+  Docker Desktop rodando e GitHub CLI (`gh auth login` feito).
+- Os dois repositórios clonados lado a lado (a skill os encontra subindo a partir da pasta
+  atual), ou as variáveis `JOGOS_COLLECTION` e `JOGOS_PORTAL` com os caminhos.
+- Para o deploy: a chave SSH e o servidor configurados em `scripts/deploy-lightsail.ps1` do portal.
+
+## Instalação
+
+**Opção A — plugin (recomendado para receber atualizações pelo Claude Code):**
+
+```text
+/plugin marketplace add alberto-henrique-sousa/jogos-2d-skill
+/plugin install jogos-2d@jogos-2d-skill
+```
+
+A skill aparece como `/jogos-2d:jogo-2d`.
+
+**Opção B — skill pessoal, a partir de um clone:**
+
+```powershell
+git clone https://github.com/alberto-henrique-sousa/jogos-2d-skill.git
+cd jogos-2d-skill
+.\install.ps1            # junção em ~/.claude/skills/jogo-2d (git pull atualiza)
+.\install.ps1 -Copy      # ou uma cópia
+.\install.ps1 -Uninstall
+```
+
+A skill aparece como `/jogo-2d`. Use só uma das opções para não ter a skill duplicada.
+Abra uma nova sessão do Claude Code depois de instalar.
+
+## Uso
+
+Abra o Claude Code na pasta que contém os dois repositórios (ou em qualquer um deles) e:
+
+```text
+/jogo-2d novo Pescaria: jogo casual de pescar peixes com vara, arrastando para lançar a linha
+/jogo-2d atualizar boxe-amador: adicionar modo dois jogadores no mesmo teclado
+/jogo-2d publicar helicoptero-de-resgate
+/jogo-2d novo Corrida no Corredor --auto
+```
+
+- **novo**: briefing → scaffold → jogo → testes → PR → aprovação → portal → produção.
+- **atualizar**: igual, partindo do jogo existente e subindo a versão.
+- **publicar**: só importa no portal, testa, abre a PR e faz o deploy (jogo já aprovado na collection).
+- **--auto**: autoriza mesclar as PRs e publicar sem a pergunta de aprovação. Sem ele, a skill
+  para depois da PR da collection, mostra testes e capturas e pergunta se pode publicar.
+
+Também é acionada por pedidos em linguagem natural, como "crie um jogo novo de pescaria para
+o portal" ou "publique a nova versão do Boxe Amador".
+
+## Scripts (usáveis sem a skill)
+
+Em `skills/jogo-2d/scripts/`, Node puro, sem dependências:
+
+| Script | Função |
+| --- | --- |
+| `ambiente.mjs` | encontra os repositórios, confere ferramentas, branches e lista jogos/catálogo |
+| `novo-jogo.mjs --slug --title --genre [--description]` | cria `jogos/<slug>/` a partir do template |
+| `validar-entrega.mjs <slug> [--ready]` | contrato do importador, capa 640×400, CSP, idiomas, arquivos versionados |
+| `portal-traducoes.mjs --missing` / `--slug --file` | lista/grava traduções en/es do card |
+| `portal-orfaos.mjs --slug [--apply]` | arquivos do portal que não existem mais na entrega |
+| `verificar-producao.mjs --slug` | catálogo, `sourceDigest`, capa, página, recursos, player e CSP em produção |
+
+## Estrutura
+
+```text
+.claude-plugin/            manifesto do plugin e do marketplace
+install.ps1                instalação como skill pessoal
+skills/jogo-2d/
+  SKILL.md                 roteiro das fases (o que o Claude segue)
+  references/              contrato do jogo e publicação no portal
+  scripts/                 utilitários acima
+  templates/phaser/        jogo base: menus, pausa, idiomas, progresso, áudio, capa, testes
+```
